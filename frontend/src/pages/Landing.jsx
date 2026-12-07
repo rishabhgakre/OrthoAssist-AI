@@ -64,15 +64,15 @@ export default function Landing() {
       <PublicNav />
 
       {/* Hero — dark ink, strong garnet / purple / pink light */}
-      <section className="relative flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-ink">
+      <section className="relative overflow-hidden bg-ink">
         <DotGrid opacity={0.07} />
 
-        <div className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-5 py-4 text-center sm:py-8">
+        <div className="relative mx-auto max-w-4xl px-5 pb-24 pt-14 text-center md:pt-20">
           <Reveal>
-            <img src="/brand/logo-lockup.png" alt="OrthoAssist AI" className="mx-auto mb-3 h-[min(16svh,9rem)] w-auto max-w-full select-none object-contain sm:mb-5 [@media(max-height:600px)]:hidden" draggable={false} />
+            <img src="/brand/logo-lockup.png" alt="OrthoAssist AI" className="mx-auto mb-8 h-auto w-full max-w-[190px] select-none object-contain" draggable={false} />
           </Reveal>
           <Reveal delay={40}>
-            <div className="animate-float-slow mb-3 inline-flex sm:mb-5 items-center gap-2 rounded-full border border-garnet-bright/60 bg-garnet/30 px-4 py-1.5 text-xs text-[#F6D3D9]">
+            <div className="animate-float-slow mb-6 inline-flex items-center gap-2 rounded-full border border-garnet-bright/60 bg-garnet/30 px-4 py-1.5 text-xs text-[#F6D3D9]">
               <IconSparkles size={14} /> AI-assisted fracture recovery assessment
             </div>
           </Reveal>
@@ -83,13 +83,13 @@ export default function Landing() {
             </h1>
           </Reveal>
           <Reveal delay={160}>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#B9C6BC] sm:mt-5 sm:text-base md:text-lg">
+            <p className="mx-auto mt-6 max-w-2xl text-base text-[#B9C6BC] md:text-lg">
               OrthoAssist AI gives orthopaedic teams an objective view of how a fracture is recovering,
               from the bone on the X-ray to the way the patient walks, combined into one transparent score.
             </p>
           </Reveal>
           <Reveal delay={220}>
-            <div className="mx-auto mt-5 flex w-full max-w-xs flex-col items-stretch justify-center gap-3 sm:max-w-none sm:mt-8 sm:flex-row sm:items-center">
+            <div className="mx-auto mt-9 flex max-w-xs flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
               {isAuthenticated ? (
                 <Link to="/dashboard" className={goldBtn}>Go to Dashboard <IconArrowRight size={16} /></Link>
               ) : (

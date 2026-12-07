@@ -18,7 +18,7 @@ torch==2.3.0
 torchvision==0.18.0
 
 # Functional AI
-mediapipe==0.10.14
+mediapipe==0.10.15
 
 # Reports
 reportlab==4.2.0

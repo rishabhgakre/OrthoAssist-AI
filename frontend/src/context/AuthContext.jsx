@@ -13,8 +13,9 @@ export function AuthProvider({ children }) {
       const res = await endpoints.getMe()
       setDoctor(res.data)
       return res.data
-    } catch {
+    } catch (err) {
       setDoctor(null)
+      if (err?.response?.status === 401) setToken(null)
       return null
     } finally {
       setDoctorLoading(false)

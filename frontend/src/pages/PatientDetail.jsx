@@ -683,8 +683,8 @@ export default function PatientDetail() {
               {coriExplain?.flags?.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mb-5">
                   {coriExplain.flags.map((f, i) => (
-                    <span key={i} className="flex items-center gap-1 text-[10.5px] bg-garnet-bright/15 text-garnet-bright px-2.5 py-1 rounded-full">
-                      <IconFlag size={10} /> {f}
+                    <span key={i} className="flex items-center gap-1 text-[12px] bg-rose-400/5 text-garnet  px-2.5 py-1 rounded-full ">
+                      <IconFlag size={16} /> {f}
                     </span>
                   ))}
                 </div>

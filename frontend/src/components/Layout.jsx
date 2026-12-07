@@ -14,7 +14,7 @@ export default function Layout({ children }) {
 
       {/* Mobile top bar */}
       <div className="lg:hidden sticky top-0 z-40 bg-ink flex items-center justify-between px-4 py-3">
-        <img src="/brand/logo-lockup.png" alt="OrthoAssist AI" className="h-7 w-auto object-contain" draggable={false} />
+        <img src="/brand/logo-lockup.png" alt="OrthoAssist AI" className="h-11 w-auto object-contain" draggable={false} />
         <button
           onClick={() => setDrawerOpen(true)}
           className="text-page p-1.5 -mr-1.5"

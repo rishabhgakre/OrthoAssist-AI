@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext'
 import { initials } from '../lib/format'
 
 const navItems = [
-  { to: '/', label: 'Dashboard', icon: IconLayoutDashboard },
+  { to: '/dashboard', label: 'Dashboard', icon: IconLayoutDashboard },
   { to: '/patients', label: 'Patients', icon: IconUsers },
   { to: '/reports', label: 'Reports', icon: IconFileReport },
 ]
@@ -21,7 +21,7 @@ export default function Sidebar({ onNavigate, onClose }) {
           <img
             src="/brand/logo-lockup.png"
             alt="OrthoAssist AI"
-            className="h-9 w-auto object-contain object-left select-none"
+            className="h-[70px] w-auto object-contain object-left select-none"
             draggable={false}
           />
           {onClose && (
@@ -40,7 +40,6 @@ export default function Sidebar({ onNavigate, onClose }) {
             <NavLink
               key={to}
               to={to}
-              end={to === '/'}
               onClick={onNavigate}
               className={({ isActive }) =>
                 `flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] transition-colors ${

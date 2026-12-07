@@ -19,7 +19,7 @@ export default function Signup() {
     setLoading(true)
     try {
       await signupUser(name, email, password)
-      navigate('/')
+      navigate('/dashboard')
     } catch (err) {
       setError(errMsg(err, 'Could not create account.'))
     } finally {

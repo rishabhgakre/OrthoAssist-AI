@@ -12,6 +12,7 @@ from dataclasses import dataclass
 
 from app.ai_structural.measurements import BoneMeasurements
 
+# Keep these in sync with SRS_WEIGHTS in app/core/scoring_constants.py (if you installed the explainable-AI update)
 WEIGHT_GAP = 0.3
 WEIGHT_ALIGNMENT = 0.3
 WEIGHT_CONTINUITY = 0.4
@@ -44,8 +45,10 @@ def _pct_improvement(pre_value: float, post_value: float) -> float:
     relative to the room that was available to improve.
     """
     room_to_improve = 100.0 - pre_value
-    if room_to_improve <= 0.01:
-        return 100.0  # was already perfect pre-op
+    if room_to_improve <= 5.0:
+        # Already (almost) fully OK before treatment, so there was nothing to improve.
+        # Full marks unless it got clearly worse. (Without this, 99.9% -> 99.2% scored 0% improvement.)
+        return 100.0 if post_value >= pre_value - 5.0 else 0.0
     improvement = (post_value - pre_value) / room_to_improve * 100.0
     return round(max(0.0, min(100.0, improvement)), 1)
 

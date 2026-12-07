@@ -1,25 +1,3 @@
-# OrthoAssist AI — CI/CD.
-#
-# On every push/PR: build-checks both frontend and backend. A real `npm
-# run build` here would have caught, automatically and before merge, the
-# exact "missing icon export" bug that previously only surfaced live in
-# the browser — that's the actual point of this job, not a formality.
-#
-# On every push to main only: builds both Docker images and pushes them to
-# GitHub Container Registry (ghcr.io), tagged both `:latest` and
-# `:<commit-sha>` (the sha tag means you can always pin/roll back to an
-# exact previously-working build, not just "whatever :latest happens to be
-# right now").
-#
-# This workflow does NOT deploy anywhere by itself:
-#   - Render/Vercel: connect your GitHub repo directly in each dashboard
-#     and enable their own auto-deploy-on-push — that's genuinely simpler
-#     than reimplementing it here, and is what the deployment guide walks
-#     through.
-#   - Kubernetes: see the commented-out optional job at the bottom, which
-#     shows how to wire `kubectl set image` into this same workflow once
-#     you have a cluster and its credentials as a repo secret.
-
 name: CI/CD
 
 on:
@@ -46,13 +24,9 @@ jobs:
 
       - run: npm ci
 
-      # The real check: this is the exact command that fails loudly on a
-      # broken import (missing export, syntax error, etc.) instead of
-      # that only surfacing live in someone's browser after deploy.
       - run: npm run build
         env:
-          # A placeholder is fine here — this job only proves the build
-          # succeeds, it doesn't need to reach a real backend.
+        
           VITE_API_URL: https://placeholder.invalid
 
   backend-lint:

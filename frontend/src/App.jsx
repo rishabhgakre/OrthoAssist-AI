@@ -8,6 +8,10 @@ import Patients from './pages/Patients'
 import NewPatient from './pages/NewPatient'
 import PatientDetail from './pages/PatientDetail'
 import Reports from './pages/Reports'
+import Landing from './pages/Landing'
+import LearnStructural from './pages/LearnStructural'
+import LearnFunctional from './pages/LearnFunctional'
+import LearnCori from './pages/LearnCori'
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth()
@@ -17,9 +21,13 @@ function ProtectedRoute({ children }) {
 function AppRoutes() {
   return (
     <Routes>
+      <Route path="/" element={<Landing />} />
+      <Route path="/learn/structural" element={<LearnStructural />} />
+      <Route path="/learn/functional" element={<LearnFunctional />} />
+      <Route path="/learn/cori" element={<LearnCori />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
-      <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+      <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
       <Route path="/patients" element={<ProtectedRoute><Patients /></ProtectedRoute>} />
       <Route path="/patients/new" element={<ProtectedRoute><NewPatient /></ProtectedRoute>} />
       <Route path="/patients/:id" element={<ProtectedRoute><PatientDetail /></ProtectedRoute>} />

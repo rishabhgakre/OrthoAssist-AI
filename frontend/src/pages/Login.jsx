@@ -18,7 +18,7 @@ export default function Login() {
     setLoading(true)
     try {
       await loginUser(email, password)
-      navigate('/')
+      navigate('/dashboard')
     } catch (err) {
       setError(errMsg(err, 'Could not sign in — check your email and password.'))
     } finally {

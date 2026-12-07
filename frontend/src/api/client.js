@@ -17,12 +17,11 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (
-      error.response?.status === 401 &&
-      !window.location.pathname.startsWith('/login')
-    ) {
+    if (error.response?.status === 401) {
       localStorage.removeItem('orthoassist_token')
-      window.location.href = '/login'
+      const path = window.location.pathname
+      const isPublic = path === '/' || path.startsWith('/login') || path.startsWith('/signup') || path.startsWith('/learn')
+      if (!isPublic) window.location.href = '/login'
     }
     return Promise.reject(error)
   },

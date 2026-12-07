@@ -46,7 +46,11 @@ export default {
         // garnet doubles as the app's one red accent (alerts, destructive).
         malachite: { DEFAULT: "#1E7A5C", bright: "#3FAF8A", bg: "#E1EFE8" },
         topaz: { DEFAULT: "#A8752E", bright: "#D9A857", bg: "#F3EAD6" },
-        garnet: { DEFAULT: "#8B2635", bright: "#C85E6E", bg: "#F3E0E2" },
+        garnet: { DEFAULT: "#8B2635", bright: "#560410", bg: "#F3E0E2" },
+        // Emerald mid-tones for light marketing pages
+        jade: { DEFAULT: "#0B6B3A", bright: "#1FA05F", bg: "#E7F4EC", dark: "#064A28" },
+        // Marketing accent (landing + explainer pages)
+        rose: { DEFAULT: "#C71F6E", bright: "#E8559A", bg: "#3A0F25" },
       },
       fontFamily: {
         display: ["Fraunces", "serif"],
@@ -66,12 +70,21 @@ export default {
         "fade-in": { from: { opacity: 0 }, to: { opacity: 1 } },
         "slide-up": { from: { opacity: 0, transform: "translateY(8px)" }, to: { opacity: 1, transform: "translateY(0)" } },
         "slide-in-right": { from: { opacity: 0, transform: "translateX(16px)" }, to: { opacity: 1, transform: "translateX(0)" } },
+        "fade-up": { from: { opacity: 0, transform: "translateY(18px)" }, to: { opacity: 1, transform: "translateY(0)" } },
+        float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-10px)" } },
+        "glow-pulse": { "0%,100%": { opacity: 0.35, transform: "scale(1)" }, "50%": { opacity: 0.6, transform: "scale(1.08)" } },
+        "gradient-pan": { "0%,100%": { backgroundPosition: "0% 50%" }, "50%": { backgroundPosition: "100% 50%" } },
         shimmer: { "0%": { backgroundPosition: "200% 0" }, "100%": { backgroundPosition: "-200% 0" } },
       },
       animation: {
         "fade-in": "fade-in .2s ease-out",
         "slide-up": "slide-up .25s cubic-bezier(.16,1,.3,1)",
         "slide-in-right": "slide-in-right .25s cubic-bezier(.16,1,.3,1)",
+        "fade-up": "fade-up .7s cubic-bezier(.16,1,.3,1) both",
+        float: "float 7s ease-in-out infinite",
+        "float-slow": "float 10s ease-in-out infinite",
+        "glow-pulse": "glow-pulse 6s ease-in-out infinite",
+        "gradient-pan": "gradient-pan 8s ease-in-out infinite",
         shimmer: "shimmer 1.6s ease-in-out infinite",
       },
     },

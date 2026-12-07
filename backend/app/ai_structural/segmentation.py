@@ -21,12 +21,10 @@ information needed to measure the fracture gap (see measurements.py).
 """
 
 from dataclasses import dataclass
-from typing import Tuple
+from typing import Optional, Tuple
 
 import cv2
 import numpy as np
-
-from app.ai_structural.preprocessing import auto_enhance_xray
 
 
 @dataclass
@@ -34,15 +32,20 @@ class SegmentationResult:
     mask: np.ndarray            # binary mask, same size as the cropped ROI
     contour: np.ndarray         # the single largest contour (for simple use cases)
     roi_offset: Tuple[int, int]  # (x1, y1) offset of ROI within original image
+    enhanced: Optional[np.ndarray] = None  # grayscale + CLAHE ROI, used to find the thin fracture line
 
 
 def preprocess_xray(image: np.ndarray) -> np.ndarray:
-    """
-    Standard X-ray cleanup before segmentation. Delegates to the shared
-    auto_enhance_xray (brightness normalization + CLAHE + denoising) so
-    detection and segmentation see consistently-processed images.
-    """
-    return auto_enhance_xray(image)
+    """Standard X-ray cleanup: grayscale, CLAHE contrast enhancement, denoise."""
+    if len(image.shape) == 3:
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    else:
+        gray = image
+
+    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+    enhanced = clahe.apply(gray)
+    denoised = cv2.GaussianBlur(enhanced, (5, 5), 0)
+    return denoised
 
 
 def segment_bone(image: np.ndarray, bbox: Tuple[int, int, int, int]) -> SegmentationResult:
@@ -58,11 +61,8 @@ def segment_bone(image: np.ndarray, bbox: Tuple[int, int, int, int]) -> Segmenta
 
     processed = preprocess_xray(roi)
 
-    # Otsu's method auto-picks the best threshold to separate bone (bright)
-    # from soft tissue/background (darker) — no manual tuning needed.
     _, binary = cv2.threshold(processed, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
 
-    # Clean up small noise specks / fill small holes
     kernel = np.ones((5, 5), np.uint8)
     cleaned = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, kernel)
     cleaned = cv2.morphologyEx(cleaned, cv2.MORPH_OPEN, kernel)
@@ -71,8 +71,6 @@ def segment_bone(image: np.ndarray, bbox: Tuple[int, int, int, int]) -> Segmenta
     if not contours:
         raise ValueError("No bone contour found after segmentation — check image quality.")
 
-    # Keep ALL significant contours (>= 3% of the largest contour's area),
-    # not just the single largest — see module docstring for why.
     areas = [cv2.contourArea(c) for c in contours]
     max_area = max(areas)
     significant_contours = [
@@ -84,8 +82,12 @@ def segment_bone(image: np.ndarray, bbox: Tuple[int, int, int, int]) -> Segmenta
 
     largest_contour = max(contours, key=cv2.contourArea)
 
+    gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY) if len(roi.shape) == 3 else roi
+    enhanced = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(gray)
+
     return SegmentationResult(
         mask=mask,
         contour=largest_contour,
         roi_offset=(x1, y1),
+        enhanced=enhanced,
     )
